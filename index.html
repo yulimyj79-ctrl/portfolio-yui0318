@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="신유림 - OA·AI·스마트폰 교육 전문가, 한국강사교육협회 이사. JOYLab과 함께 디지털을 쉽게, 배움을 즐겁게.">
+  <meta property="og:title" content="JOYLab | 신유림 디지털 교육 전문가">
+  <meta property="og:description" content="OA·AI·스마트폰 활용 교육 전문가 신유림의 포트폴리오">
+  <title>JOYLab | 신유림 — 디지털 교육 전문가</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ── */
+    :root {
+      --gold:        #C9A84C;
+      --gold-lt:     #E8C87A;
+      --gold-dk:     #8B6914;
+      --gold-pale:   #F5EDD6;
+      --bg:          #0C0A06;
+      --bg2:         #121008;
+      --card:        #1A1710;
+      --border:      #2D2514;
+      --txt:         #F0E8D5;
+      --txt2:        #A89060;
+      --txt3:        #6B5C40;
+      --r:           14px;
+      --ease:        0.3s cubic-bezier(.4,0,.2,1);
+      --serif:       'Noto Serif KR', serif;
+      --sans:        'Noto Sans KR', sans-serif;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--sans); background:var(--bg); color:var(--txt); line-height:1.7; overflow-x:hidden; }
+
+    /* ── Helpers ── */
+    .container { max-width:1160px; margin:0 auto; padding:0 2rem; }
+    .gold { background:linear-gradient(135deg,#E8C87A 0%,#C9A84C 50%,#F0D890 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .pill { display:inline-block; font-size:.72rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,168,76,.4); padding:.28rem .9rem; border-radius:100px; margin-bottom:1.1rem; }
+    .sec-h2 { font-family:var(--serif); font-size:clamp(1.9rem,4vw,2.9rem); font-weight:700; line-height:1.2; margin-bottom:1rem; }
+    .sec-p { font-size:1rem; color:var(--txt2); line-height:1.9; }
+    .center { text-align:center; }
+    .center .sec-p { max-width:560px; margin:0 auto; }
+
+    /* ── Scroll reveal ── */
+    .rv { opacity:0; transform:translateY(36px); transition:opacity .7s ease, transform .7s ease; }
+    .rv.on { opacity:1; transform:none; }
+    .d1 { transition-delay:.1s; } .d2 { transition-delay:.2s; } .d3 { transition-delay:.3s; } .d4 { transition-delay:.4s; }
+
+    /* ────────────────── NAV ────────────────── */
+    #nav {
+      position:fixed; top:0; left:0; right:0; z-index:900;
+      padding:1.2rem 0; transition:var(--ease);
+    }
+    #nav.sc {
+      background:rgba(12,10,6,.96); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border); padding:.75rem 0;
+    }
+    .nav-row { display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-family:var(--serif); font-size:1.5rem; font-weight:700; text-decoration:none;
+      background:linear-gradient(135deg,#C9A84C,#E8C87A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:.06em; }
+    .nav-ul { display:flex; gap:2rem; list-style:none; }
+    .nav-ul a { text-decoration:none; color:var(--txt2); font-size:.88rem; transition:color var(--ease); }
+    .nav-ul a:hover { color:var(--gold); }
+    .nav-cta { background:linear-gradient(135deg,#C9A84C,#8B6914)!important; color:#08070A!important; padding:.45rem 1.2rem!important; border-radius:100px; font-weight:700!important; }
+    .ham { display:none; background:none; border:none; cursor:pointer; padding:.4rem; }
+    .ham span { display:block; width:22px; height:2px; background:var(--gold); margin:5px 0; transition:var(--ease); }
+
+    /* mobile drawer */
+    .drawer {
+      display:none; position:fixed; top:0; right:-100%; width:270px; height:100vh;
+      background:var(--bg2); border-left:1px solid var(--border);
+      padding:5rem 2rem 2rem; z-index:890; transition:right .4s cubic-bezier(.4,0,.2,1);
+    }
+    .drawer.open { right:0; }
+    .drawer ul { list-style:none; }
+    .drawer ul li { margin-bottom:1.4rem; }
+    .drawer ul a { text-decoration:none; color:var(--txt2); font-size:1.05rem; transition:color var(--ease); }
+    .drawer ul a:hover { color:var(--gold); }
+    .close-drawer { position:absolute; top:1.2rem; right:1.5rem; background:none; border:none; color:var(--txt2); font-size:1.4rem; cursor:pointer; transition:color var(--ease); }
+    .close-drawer:hover { color:var(--gold); }
+
+    /* ────────────────── HERO ────────────────── */
+    #hero {
+      position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden;
+      background:var(--bg);
+    }
+    .hero-glow {
+      position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 70% 70% at 8% 20%, rgba(201,168,76,.14) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 92% 85%, rgba(201,168,76,.09) 0%, transparent 55%);
+    }
+    .hero-grid {
+      position:absolute; inset:0; pointer-events:none;
+      background-image:linear-gradient(rgba(201,168,76,.045) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(201,168,76,.045) 1px, transparent 1px);
+      background-size:64px 64px;
+    }
+    .orb {
+      position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none;
+      animation:floatOrb 9s ease-in-out infinite;
+    }
+    .orb1 { width:380px; height:380px; background:radial-gradient(circle,rgba(201,168,76,.18),transparent); top:-80px; left:-80px; animation-delay:0s; }
+    .orb2 { width:280px; height:280px; background:radial-gradient(circle,rgba(201,168,76,.12),transparent); bottom:60px; right:8%; animation-delay:-4.5s; }
+    @keyframes floatOrb { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-28px)} }
+
+    .hero-body { position:relative; z-index:1; padding:9rem 0 7rem; }
+    .hero-eye { display:flex; align-items:center; gap:.9rem; margin-bottom:2rem; }
+    .hero-line { width:38px; height:1px; background:var(--gold); }
+    .hero-sub { font-size:.78rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+    .hero-name {
+      font-family:var(--serif); font-size:clamp(3.8rem,9vw,7.5rem);
+      font-weight:700; line-height:1.0; letter-spacing:-.02em; margin-bottom:.6rem;
+      background:linear-gradient(135deg,#E8C87A 0%,#C9A84C 35%,#F5EDD6 70%,#E8C87A 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .hero-title { font-size:clamp(.95rem,2vw,1.2rem); color:var(--txt2); letter-spacing:.08em; margin-bottom:1.8rem; font-weight:300; }
+    .hero-tag { font-family:var(--serif); font-size:clamp(1.3rem,3vw,2rem); font-weight:300; color:var(--txt); margin-bottom:3rem; line-height:1.55; }
+    .hero-tag strong { font-weight:700; color:var(--gold-lt); }
+    .btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:.45rem; padding:.85rem 1.9rem; border-radius:100px; text-decoration:none; font-size:.92rem; font-weight:700; letter-spacing:.04em; transition:all var(--ease); }
+    .btn-g { background:linear-gradient(135deg,#C9A84C,#8B6914); color:#08070A; box-shadow:0 4px 22px rgba(201,168,76,.22); }
+    .btn-g:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,168,76,.38); }
+    .btn-o { border:1px solid rgba(201,168,76,.5); color:var(--gold); }
+    .btn-o:hover { background:rgba(201,168,76,.09); border-color:var(--gold); transform:translateY(-2px); }
+
+    .scroll-ind {
+      position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:.4rem;
+      color:var(--txt3); font-size:.7rem; letter-spacing:.18em;
+      animation:scrollBounce 2.2s ease-in-out infinite;
+    }
+    .scroll-ind::after { content:''; width:1px; height:36px; background:linear-gradient(to bottom,var(--gold-dk),transparent); }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ────────────────── ABOUT ────────────────── */
+    #about { padding:7rem 0; background:var(--bg2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:5rem; align-items:center; }
+    .about-img-wrap { position:relative; }
+    .about-photo {
+      width:100%; aspect-ratio:3/4; background:var(--card); border:1px solid var(--border);
+      border-radius:var(--r); overflow:hidden;
+    }
+    .about-photo img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; border-radius:var(--r); transition:transform .5s ease; }
+    .about-photo:hover img { transform:scale(1.03); }
+    .about-deco {
+      position:absolute; bottom:-18px; right:-18px; width:75%; height:75%;
+      border:1px solid rgba(201,168,76,.25); border-radius:var(--r); z-index:-1;
+    }
+    .about-badge {
+      position:absolute; bottom:2rem; left:-1.4rem;
+      background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:.9rem 1.3rem;
+    }
+    .badge-n { font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--gold); display:block; }
+    .badge-l { font-size:.72rem; color:var(--txt2); }
+    .about-txt p { color:var(--txt2); line-height:1.95; font-size:.97rem; margin-bottom:1.1rem; }
+    .about-txt p strong { color:var(--gold-lt); font-weight:600; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:2.4rem; padding-top:2.4rem; border-top:1px solid var(--border); text-align:center; }
+    .s-n { font-family:var(--serif); font-size:2.1rem; font-weight:700; color:var(--gold); display:block; }
+    .s-l { font-size:.76rem; color:var(--txt3); margin-top:.2rem; }
+
+    /* ────────────────── SERVICES ────────────────── */
+    #services { padding:7rem 0; background:var(--bg); }
+    .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3.5rem; }
+    .svc-card {
+      background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+      padding:2.4rem 2rem; position:relative; overflow:hidden; transition:all var(--ease);
+    }
+    .svc-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); transform:scaleX(0); transition:transform var(--ease); }
+    .svc-card:hover { border-color:rgba(201,168,76,.4); transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 40px rgba(201,168,76,.05); }
+    .svc-card:hover::after { transform:scaleX(1); }
+    .svc-icon { width:52px; height:52px; background:rgba(201,168,76,.1); border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:1.55rem; margin-bottom:1.4rem; }
+    .svc-card h3 { font-family:var(--serif); font-size:1.25rem; font-weight:700; margin-bottom:.7rem; }
+    .svc-card p { font-size:.88rem; color:var(--txt2); line-height:1.85; }
+    .tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:1.1rem; }
+    .tag { font-size:.68rem; padding:.22rem .65rem; background:rgba(201,168,76,.07); border:1px solid rgba(201,168,76,.18); border-radius:100px; color:var(--gold-dk); letter-spacing:.05em; }
+
+    /* ────────────────── NUMBERS ────────────────── */
+    #nums { padding:4.5rem 0; background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .nums-grid { display:grid; grid-template-columns:repeat(4,1fr); text-align:center; }
+    .num-item { padding:2rem 1rem; border-right:1px solid var(--border); }
+    .num-item:last-child { border-right:none; }
+    .num-n { font-family:var(--serif); font-size:3.4rem; font-weight:700; line-height:1; display:block; margin-bottom:.4rem; background:linear-gradient(135deg,#C9A84C,#E8C87A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .num-l { font-size:.82rem; color:var(--txt2); letter-spacing:.06em; }
+
+    /* ────────────────── PORTFOLIO ────────────────── */
+    #portfolio { padding:7rem 0; background:var(--bg); }
+    .port-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3.5rem; }
+    .port-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; transition:all var(--ease); }
+    .port-card:hover { border-color:rgba(201,168,76,.35); transform:translateY(-4px); box-shadow:0 16px 38px rgba(0,0,0,.38); }
+    .port-thumb { height:160px; display:flex; align-items:center; justify-content:center; font-size:2.8rem; }
+    .pt1{background:linear-gradient(135deg,#1A150A,#2D2010);} .pt2{background:linear-gradient(135deg,#0A1020,#152038);} .pt3{background:linear-gradient(135deg,#0A1A14,#102D1E);} .pt4{background:linear-gradient(135deg,#1A0A14,#2D1020);} .pt5{background:linear-gradient(135deg,#121230,#0A0A28);}
+    .port-info { padding:1.4rem; }
+    .port-cat { font-size:.68rem; color:var(--gold); letter-spacing:.15em; text-transform:uppercase; margin-bottom:.4rem; }
+    .port-info h3 { font-family:var(--serif); font-size:1rem; font-weight:700; margin-bottom:.4rem; line-height:1.4; }
+    .port-info p { font-size:.83rem; color:var(--txt2); line-height:1.75; }
+
+    /* ────────────────── FAQ ────────────────── */
+    #faq { padding:7rem 0; background:var(--bg2); }
+    .faq-wrap { max-width:740px; margin:3.5rem auto 0; }
+    .faq-item { border-bottom:1px solid var(--border); }
+    .faq-q {
+      width:100%; background:none; border:none; padding:1.4rem 0;
+      display:flex; justify-content:space-between; align-items:center; gap:1rem;
+      cursor:pointer; text-align:left;
+    }
+    .faq-q span:first-child { font-family:var(--serif); font-size:.97rem; font-weight:600; color:var(--txt); transition:color var(--ease); }
+    .faq-q:hover span:first-child { color:var(--gold); }
+    .faq-ic {
+      width:26px; height:26px; min-width:26px; border:1px solid var(--border); border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold); font-size:1.15rem; line-height:1; transition:all var(--ease);
+    }
+    .faq-item.open .faq-ic { background:var(--gold); color:#08070A; border-color:var(--gold); transform:rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+    .faq-a-in { padding:0 0 1.4rem; color:var(--txt2); font-size:.92rem; line-height:1.9; }
+    .faq-item.open .faq-a { max-height:400px; }
+
+    /* ────────────────── CONTACT ────────────────── */
+    #contact { padding:7rem 0; background:var(--bg); position:relative; overflow:hidden; }
+    #contact::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 110%, rgba(201,168,76,.09) 0%, transparent 65%); pointer-events:none; }
+    .contact-inner { position:relative; z-index:1; text-align:center; }
+    .ct-h { font-family:var(--serif); font-size:clamp(2rem,5vw,3.2rem); font-weight:700; line-height:1.25; margin-bottom:1rem; }
+    .ct-p { color:var(--txt2); font-size:1rem; margin-bottom:2.8rem; }
+    .ct-links { display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin-bottom:3rem; }
+    .ct-link {
+      display:flex; align-items:center; gap:.55rem; padding:.85rem 1.65rem;
+      background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+      text-decoration:none; color:var(--txt2); font-size:.88rem; transition:all var(--ease);
+    }
+    .ct-link:hover { border-color:rgba(201,168,76,.4); color:var(--gold); transform:translateY(-2px); }
+
+    /* ────────────────── FOOTER ────────────────── */
+    footer { padding:1.8rem 0; background:var(--bg); border-top:1px solid var(--border); }
+    .ft-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .ft-logo { font-family:var(--serif); font-size:1.1rem; font-weight:700; background:linear-gradient(135deg,#C9A84C,#E8C87A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .ft-copy { font-size:.78rem; color:var(--txt3); }
+    .ft-nav { display:flex; gap:1.4rem; list-style:none; }
+    .ft-nav a { text-decoration:none; color:var(--txt3); font-size:.78rem; transition:color var(--ease); }
+    .ft-nav a:hover { color:var(--gold); }
+
+    /* ────────────────── RESPONSIVE ────────────────── */
+    @media(max-width:1024px){
+      .nums-grid{ grid-template-columns:repeat(2,1fr); }
+      .num-item:nth-child(2){ border-right:none; }
+      .port-grid{ grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px){
+      .nav-ul{ display:none; }
+      .ham{ display:block; }
+      .drawer{ display:block; }
+      .about-grid{ grid-template-columns:1fr; gap:3rem; }
+      .about-img-wrap{ max-width:280px; margin:0 auto; }
+      .svc-grid{ grid-template-columns:1fr; }
+      .nums-grid{ grid-template-columns:repeat(2,1fr); }
+      .port-grid{ grid-template-columns:1fr; }
+      .ft-row{ flex-direction:column; text-align:center; }
+      .ft-nav{ justify-content:center; }
+    }
+    @media(max-width:480px){
+      .container{ padding:0 1.2rem; }
+      .btns{ flex-direction:column; }
+      .btn{ justify-content:center; }
+      .ct-links{ flex-direction:column; align-items:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-row">
+      <a href="#hero" class="logo">JOYLab</a>
+      <ul class="nav-ul">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#services">서비스</a></li>
+        <li><a href="#portfolio">포트폴리오</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">문의하기</a></li>
+      </ul>
+      <button class="ham" id="hamBtn" aria-label="메뉴">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div class="drawer" id="drawer">
+  <button class="close-drawer" id="closeDrawer">✕</button>
+  <ul>
+    <li><a href="#about" class="dl">소개</a></li>
+    <li><a href="#services" class="dl">서비스</a></li>
+    <li><a href="#portfolio" class="dl">포트폴리오</a></li>
+    <li><a href="#faq" class="dl">FAQ</a></li>
+    <li><a href="#contact" class="dl">문의하기</a></li>
+  </ul>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="container">
+    <div class="hero-body">
+      <div class="hero-eye rv">
+        <span class="hero-line"></span>
+        <span class="hero-sub">Digital Education Expert</span>
+      </div>
+      <h1 class="hero-name rv d1">신유림</h1>
+      <p class="hero-title rv d2">한국강사교육협회 이사 &nbsp;·&nbsp; OA · AI · 스마트폰 교육 전문가</p>
+      <p class="hero-tag rv d3">디지털을 <strong>쉽게</strong>, 배움을 <strong>즐겁게</strong></p>
+      <div class="btns rv d4">
+        <a href="#contact" class="btn btn-g">강의 문의하기 →</a>
+        <a href="#portfolio" class="btn btn-o">포트폴리오 보기</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">SCROLL</div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap rv">
+        <div class="about-photo">
+          <img src="blacksuit.png" alt="신유림 프로필 사진 — 한국강사교육협회 이사">
+        </div>
+        <div class="about-deco"></div>
+        <div class="about-badge">
+          <span class="badge-n">5+</span>
+          <span class="badge-l">강의 기관</span>
+        </div>
+      </div>
+
+      <div class="about-txt">
+        <span class="pill rv">About</span>
+        <h2 class="sec-h2 rv d1"><span class="gold">배움의 즐거움</span>을<br>설계하는 디지털 교육가</h2>
+        <p class="rv d2">안녕하세요, <strong>신유림</strong>입니다. 한국강사교육협회 이사로서 OA(사무 자동화), AI 활용, 스마트폰 활용 분야의 디지털 교육 전문가로 활동하고 있습니다.</p>
+        <p class="rv d2">누구나 디지털 기기를 두려움 없이, 자신 있게 다룰 수 있도록 돕는 것이 저의 사명입니다. 전주 지역 여성인력개발센터, 새로일하기센터, 평생학습관 등 다양한 현장에서 실생활에 바로 적용할 수 있는 교육을 제공해 왔습니다.</p>
+        <p class="rv d3">어렵게만 느껴지는 기술을 쉽고 재미있게, 실질적으로 활용할 수 있도록 설계합니다. <strong>JOYLab</strong>은 그 즐거운 배움의 공간입니다.</p>
+        <div class="stats-row rv d4">
+          <div><span class="s-n" data-target="5">0</span><span class="s-l">강의 기관</span></div>
+          <div><span class="s-n" data-target="3">0</span><span class="s-l">전문 분야</span></div>
+          <div><span class="s-n">✦</span><span class="s-l">협회 이사</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="container">
+    <div class="center">
+      <span class="pill rv">Services</span>
+      <h2 class="sec-h2 rv d1">전문 교육 서비스</h2>
+      <p class="sec-p rv d2">실생활에 바로 적용할 수 있는 디지털 교육을 제공합니다.<br>누구나 쉽고 즐겁게 배울 수 있는 커리큘럼으로 설계됩니다.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv">
+        <div class="svc-icon">💻</div>
+        <h3>OA 교육</h3>
+        <p>Word, Excel, PowerPoint 등 사무 자동화 도구를 실무 중심으로 가르칩니다. 업무 효율을 높이는 핵심 기능부터 고급 기술까지 단계적으로 습득합니다.</p>
+        <div class="tags">
+          <span class="tag">Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">문서 작성</span>
+        </div>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-icon">🤖</div>
+        <h3>AI 활용 교육</h3>
+        <p>ChatGPT, Copilot 등 최신 AI 도구를 일상과 업무에 활용하는 방법을 가르칩니다. AI를 친숙하게, 실용적으로 사용하는 역량을 기릅니다.</p>
+        <div class="tags">
+          <span class="tag">ChatGPT</span><span class="tag">Copilot</span><span class="tag">AI 도구</span><span class="tag">업무 자동화</span>
+        </div>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-icon">📱</div>
+        <h3>스마트폰 활용 교육</h3>
+        <p>카카오톡, 지도 앱, 키오스크, 모바일 뱅킹까지 스마트폰으로 할 수 있는 모든 것을 배웁니다. 디지털 소외 없이 일상을 더 편리하게.</p>
+        <div class="tags">
+          <span class="tag">카카오톡</span><span class="tag">모바일 앱</span><span class="tag">키오스크</span><span class="tag">디지털 생활</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NUMBERS ══ -->
+<section id="nums">
+  <div class="container">
+    <div class="nums-grid">
+      <div class="num-item rv">
+        <span class="num-n" data-target="5">0</span>
+        <span class="num-l">강의 기관</span>
+      </div>
+      <div class="num-item rv d1">
+        <span class="num-n" data-target="3">0</span>
+        <span class="num-l">전문 분야</span>
+      </div>
+      <div class="num-item rv d2">
+        <span class="num-n" data-target="100">0</span>
+        <span class="num-l">% 만족을 향한 목표</span>
+      </div>
+      <div class="num-item rv d3">
+        <span class="num-n">∞</span>
+        <span class="num-l">배움의 가능성</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section id="portfolio">
+  <div class="container">
+    <div class="center">
+      <span class="pill rv">Portfolio</span>
+      <h2 class="sec-h2 rv d1">강의 현장</h2>
+      <p class="sec-p rv d2">전주 지역을 중심으로 다양한 기관에서 디지털 교육을 진행하고 있습니다.</p>
+    </div>
+    <div class="port-grid">
+      <div class="port-card rv">
+        <div class="port-thumb pt1">👩‍💼</div>
+        <div class="port-info">
+          <p class="port-cat">여성 디지털 교육</p>
+          <h3>전주여성인력개발센터</h3>
+          <p>여성의 디지털 역량 강화를 위한 OA·AI 실무 교육을 진행합니다.</p>
+        </div>
+      </div>
+      <div class="port-card rv d1">
+        <div class="port-thumb pt2">🔄</div>
+        <div class="port-info">
+          <p class="port-cat">재취업 지원 교육</p>
+          <h3>전주새로일하기센터</h3>
+          <p>경력 단절 여성을 위한 재취업 역량 강화 디지털 교육 프로그램.</p>
+        </div>
+      </div>
+      <div class="port-card rv d2">
+        <div class="port-thumb pt2">🌐</div>
+        <div class="port-info">
+          <p class="port-cat">디지털 배움터</p>
+          <h3>디지털배움터</h3>
+          <p>OA·AI·스마트폰 활용 등 디지털 핵심 역량을 체계적으로 습득하는 교육 과정.</p>
+        </div>
+      </div>
+      <div class="port-card rv d2">
+        <div class="port-thumb pt3">🏆</div>
+        <div class="port-info">
+          <p class="port-cat">시민 정보화 교육</p>
+          <h3>전주시민 정보화교육</h3>
+          <p>전주 시민 누구나 참여할 수 있는 스마트폰·컴퓨터 정보화 교육.</p>
+        </div>
+      </div>
+      <div class="port-card rv d1">
+        <div class="port-thumb pt4">📚</div>
+        <div class="port-info">
+          <p class="port-cat">평생 학습</p>
+          <h3>전주시평생학습관</h3>
+          <p>전 연령대를 위한 생애주기별 디지털 역량 교육 프로그램.</p>
+        </div>
+      </div>
+      <div class="port-card rv d2">
+        <div class="port-thumb pt5">🏘️</div>
+        <div class="port-info">
+          <p class="port-cat">주민 자치 프로그램</p>
+          <h3>전주시 조촌동 주민자치 컴퓨터반</h3>
+          <p>지역 주민을 위한 컴퓨터 기초부터 스마트폰 실용 활용까지.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="container">
+    <div class="center">
+      <span class="pill rv">FAQ</span>
+      <h2 class="sec-h2 rv d1">자주 묻는 질문</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item rv">
+        <button class="faq-q">
+          <span>어떤 교육 프로그램을 진행하시나요?</span>
+          <span class="faq-ic">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">OA(Word·Excel·PowerPoint), AI 도구 활용(ChatGPT·Copilot 등), 스마트폰 활용(앱·카카오톡·키오스크 등) 세 가지 분야를 중심으로 교육합니다. 기관과 대상자의 수준·목적에 맞게 커리큘럼을 맞춤 설계하여 진행합니다.</div></div>
+      </div>
+      <div class="faq-item rv d1">
+        <button class="faq-q">
+          <span>교육 대상은 어떻게 되나요?</span>
+          <span class="faq-ic">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">초보자부터 중급자까지 모두 환영합니다. 특히 디지털 기기가 낯선 중장년층, 경력 단절 여성, 지역 주민 등 다양한 연령·배경의 학습자와 함께해 왔습니다. 눈높이에 맞는 친절한 강의를 제공합니다.</div></div>
+      </div>
+      <div class="faq-item rv d2">
+        <button class="faq-q">
+          <span>기관 강사 섭외는 어떻게 하나요?</span>
+          <span class="faq-ic">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">아래 이메일로 문의해 주시면 신속히 답변드립니다. 기관명, 교육 목적, 대상자 특성, 원하시는 내용과 일정을 함께 알려 주시면 더 빠른 상담이 가능합니다.<br><br>📧 yulimyj@naver.com</div></div>
+      </div>
+      <div class="faq-item rv d3">
+        <button class="faq-q">
+          <span>강의 지역은 어디까지 가능한가요?</span>
+          <span class="faq-ic">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">현재 전주 지역을 중심으로 활동하고 있으며, 인근 지역도 일정과 상황에 따라 유연하게 조율 가능합니다. 먼저 이메일로 문의해 주세요.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <span class="pill rv">Contact</span>
+      <h2 class="ct-h rv d1">함께 만드는<br><span class="gold">즐거운 배움</span>의 시간</h2>
+      <p class="ct-p rv d2">강의 문의, 기관 프로그램 섭외 등 편하게 연락해 주세요.</p>
+      <div class="ct-links rv d3">
+        <a href="mailto:yulimyj@naver.com" class="ct-link">
+          <span>✉️</span> yulimyj@naver.com
+        </a>
+      </div>
+      <div class="rv d4">
+        <a href="mailto:yulimyj@naver.com" class="btn btn-g">메일 보내기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="ft-row">
+      <span class="ft-logo">JOYLab</span>
+      <p class="ft-copy">© 2026 신유림 · JOYLab. All rights reserved.</p>
+      <ul class="ft-nav">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#services">서비스</a></li>
+        <li><a href="#portfolio">포트폴리오</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Sticky nav ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('sc', window.scrollY > 50);
+  }, { passive: true });
+
+  // ── Mobile drawer ──
+  const hamBtn = document.getElementById('hamBtn');
+  const drawer = document.getElementById('drawer');
+  const closeDrawer = document.getElementById('closeDrawer');
+  const dls = document.querySelectorAll('.dl');
+  const openDrawer = () => drawer.classList.add('open');
+  const shutDrawer = () => drawer.classList.remove('open');
+  hamBtn.addEventListener('click', openDrawer);
+  closeDrawer.addEventListener('click', shutDrawer);
+  dls.forEach(a => a.addEventListener('click', shutDrawer));
+
+  // ── Scroll reveal ──
+  const rvEls = document.querySelectorAll('.rv');
+  const rvObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); rvObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  rvEls.forEach(el => rvObs.observe(el));
+
+  // ── Counter animation ──
+  const countEls = document.querySelectorAll('[data-target]');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      const dur = 1400;
+      const step = dur / target;
+      let cur = 0;
+      const timer = setInterval(() => {
+        cur++;
+        el.textContent = cur;
+        if (cur >= target) { el.textContent = target; clearInterval(timer); }
+      }, step);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countObs.observe(el));
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
